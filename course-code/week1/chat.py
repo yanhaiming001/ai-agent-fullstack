@@ -38,12 +38,18 @@ messages = [
     },
 ]
 
+
 completion = client.chat.completions.create(
     model="deepseek-v4-flash",
     messages=messages,
     max_tokens=512,
     extra_body={"thinking": {"type": "disabled"}},
 )
+
+print("=============================")
+print(completion)
+print("=============================")
+print("本次请求我们的请求id:{0}".format(completion.id))
 
 choice = completion.choices[0]
 print(choice.message.content)
