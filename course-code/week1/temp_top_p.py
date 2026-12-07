@@ -1,16 +1,22 @@
-# coding:utf-8
+#! /user/bin/env python
+# -*- coding:utf-8 -*- 
 """
-@Author   : YanHaiMing
-@file name: temp_top_p.py
-@ date    : 2026-12-04  21:03
-@brief    : 
+# ------------------------------------
+# Name: temp_top_p.py
+# Author: yhm
+# Date: 2026/12/4 16:03
+# Description:  
+
+
+
+# ------------------------------------
 """
 import os
 from collections import Counter
 from openai import OpenAI
+
 from dotenv import load_dotenv
 load_dotenv()
-
 
 MODEL = "deepseek-v4-flash"
 TRIALS = int(os.getenv("TRIALS", "3"))
@@ -28,7 +34,6 @@ client = OpenAI(
 )
 
 
-
 def sample(*, temperature: float, top_p: float) -> str:
     response = client.chat.completions.create(
         model=MODEL,
@@ -38,20 +43,11 @@ def sample(*, temperature: float, top_p: float) -> str:
         max_tokens=16,
         extra_body={"thinking": {"type": "disabled"}},
     )
-    print("====================")
-    print(response.choices[0].message.content.strip())
-    print("====================")
+
     return response.choices[0].message.content.strip()
 
 
 def run_case(*, label: str, temperature: float, top_p: float) -> None:
-    """
-
-    :param label:
-    :param temperature:
-    :param top_p:
-    :return:
-    """
     values = [sample(temperature=temperature, top_p=top_p) for _ in range(TRIALS)]
     counts = Counter(values)
 
@@ -62,16 +58,15 @@ def run_case(*, label: str, temperature: float, top_p: float) -> None:
 
 
 def main() -> None:
-
     print("=== 固定 top_p=1.0，只观察 temperature ===")
-
     for temperature in [0.0, 0.3, 0.8, 1.3]:
-
         run_case(
             label="temperature 对照组",
             temperature=temperature,
             top_p=1.0,
         )
+
+
 
     print("\n=== 固定 temperature=1.0，只观察 top_p ===")
     for top_p in [1.0, 0.7, 0.3, 0.1]:

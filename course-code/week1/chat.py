@@ -51,6 +51,10 @@ print(completion)
 print("=============================")
 print("本次请求我们的请求id:{0}".format(completion.id))
 
+
+print("=============")
+print(completion)
+print("=============")
 choice = completion.choices[0]
 print(choice.message.content)
 print("finish_reason:", choice.finish_reason)
